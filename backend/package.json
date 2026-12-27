@@ -1,6 +1,9 @@
 {
     "name": "codebridge-backend",
     "version": "1.0.0",
+    "engines": {
+        "node": "22.x"
+    },
     "description": "CodeBridge API",
     "main": "index.js",
     "type": "module",

@@ -1,6 +1,9 @@
 {
     "name": "client",
     "version": "0.1.0",
+    "engines": {
+        "node": "22.x"
+    },
     "private": true,
     "dependencies": {
         "@redux-devtools/extension": "^3.3.0",
