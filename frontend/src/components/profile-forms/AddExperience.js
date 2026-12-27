@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import { addExperience } from '../../actions/profile';
 import React from 'react';
 
-const AddExperience = ({ addExperience, history }) => {
+const AddExperience = ({ addExperience }) => {
     const [formData, setFormData] = useState({
         company: '',
         title: '',
@@ -27,8 +27,7 @@ const AddExperience = ({ addExperience, history }) => {
 
     const onSubmit = (e) => {
         e.preventDefault();
-        addExperience(formData, history);
-        navigate('/dashboard');
+        addExperience(formData, navigate);
     };
 
     return (
@@ -44,7 +43,7 @@ const AddExperience = ({ addExperience, history }) => {
                 {/* <small>*required</small> */}
                 <form className="form" onSubmit={(e) => onSubmit(e)}>
                     <div className="form-group textbox">
-                        <i class="fas fa-briefcase"></i>
+                        <i className="fas fa-briefcase"></i>
                         <input
                             type="text"
                             placeholder="Job Title"
@@ -55,7 +54,7 @@ const AddExperience = ({ addExperience, history }) => {
                         />
                     </div>
                     <div className="form-group textbox">
-                        <i class="fas fa-building"></i>
+                        <i className="fas fa-building"></i>
                         <input
                             type="text"
                             placeholder="Company"
@@ -66,7 +65,7 @@ const AddExperience = ({ addExperience, history }) => {
                         />
                     </div>
                     <div className="form-group textbox">
-                        <i class="fas fa-map-marker-alt"></i>
+                        <i className="fas fa-map-marker-alt"></i>
                         <input
                             type="text"
                             placeholder="Location"
@@ -77,7 +76,7 @@ const AddExperience = ({ addExperience, history }) => {
                     </div>
                     <div className="form-group textbox">
                         <h4 className="secondary-color">From Date</h4>
-                        <i class="fas fa-calendar-minus"></i>
+                        <i className="fas fa-calendar-minus"></i>
                         <input
                             type="date"
                             name="from"
@@ -107,7 +106,7 @@ const AddExperience = ({ addExperience, history }) => {
                     </div>
                     <div className="form-group textbox">
                         <h4 className="secondary-color">To Date</h4>
-                        <i class="far fa-calendar-minus"></i>
+                        <i className="far fa-calendar-minus"></i>
                         <input
                             type="date"
                             name="to"
@@ -117,7 +116,7 @@ const AddExperience = ({ addExperience, history }) => {
                         />
                     </div>
                     <div className="form-group textbox">
-                        <i class="fab fa-discourse"></i>
+                        <i className="fab fa-discourse"></i>
                         <input
                             type="text"
                             name="description"
@@ -148,4 +147,4 @@ AddExperience.propTypes = {
     addExperience: PropTypes.func.isRequired,
 };
 
-export default connect(null, { addExperience });
+export default connect(null, { addExperience })(AddExperience);

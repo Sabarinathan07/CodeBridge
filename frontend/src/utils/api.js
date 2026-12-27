@@ -3,8 +3,11 @@ import store from '../store';
 import { LOGOUT } from '../actions/types';
 
 const api = axios.create({
-    baseURL: "https://code-bridge-nine.vercel.app/api",
-    // baseURL: "http://localhost:5000/api",
+    baseURL:
+        process.env.REACT_APP_API_URL ||
+        (process.env.NODE_ENV === "production"
+            ? "https://code-bridge-nine.vercel.app/api"
+            : "http://localhost:5000/api"),
     headers: {
         "Content-Type": "application/json",
     },
@@ -20,6 +23,15 @@ const api = axios.create({
 api.interceptors.response.use(
 	(res) => res,
 	(err) => {
+		// No response means the API could not be reached. Give callers the same
+		// shape as an API error, so they can show it.
+		if (!err.response) {
+			err.response = {
+				status: 0,
+				statusText: 'Network Error',
+				data: { errors: [{ msg: 'Cannot reach the server, please try again' }] },
+			};
+		}
 		if (err.response.status === 401) {
 			store.dispatch({ type: LOGOUT });
 		}

@@ -23,7 +23,7 @@ const Register = ({ setAlert, register, isAuthenticated }) => {
 	const onSubmit = (e) => {
 		e.preventDefault();
 		if (password !== password2) {
-			setAlert('Password do not much', 'danger');
+			setAlert('Passwords do not match', 'danger');
 		} else {
 			register({ name, email, password });
 		}
@@ -54,7 +54,7 @@ const Register = ({ setAlert, register, isAuthenticated }) => {
 					/>
 				</div>
 					<div className='form-group textbox'>
-					<i class="fas fa-envelope"></i>
+					<i className="fas fa-envelope"></i>
 					<input
 						type='email'
 						placeholder='Email Address'
@@ -79,7 +79,7 @@ const Register = ({ setAlert, register, isAuthenticated }) => {
 				</div>
 				<div className='form-group textbox'>
 					{/* <i className='fas fa-lock'></i> */}
-					<i class="fas fa-check-square"></i>
+					<i className="fas fa-check-square"></i>
 					<input
 						type='password'
 						placeholder='Confirm Password'

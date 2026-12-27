@@ -43,7 +43,7 @@ const Login = ({ login, isAuthenticated }) => {
                             name="email"
                             value={email}
                             onChange={(e) => onChange(e)}
-                            autocomplete="none"
+                            autoComplete="on"
                             required
                         />
                     </div>
@@ -55,7 +55,7 @@ const Login = ({ login, isAuthenticated }) => {
                             name="password"
                             value={password}
                             onChange={(e) => onChange(e)}
-                            autocomplete="none"
+                            autoComplete="on"
                             minLength="6"
                         />
                     </div>
@@ -67,7 +67,7 @@ const Login = ({ login, isAuthenticated }) => {
                     />
                 </form>
                 <p className="my-1">
-                    Doesn't have an account? <Link to="/register">Sign Up</Link>
+                    Don't have an account? <Link to="/register">Sign Up</Link>
                 </p>
             </div>
         </Fragment>

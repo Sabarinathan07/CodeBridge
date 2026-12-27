@@ -83,7 +83,7 @@ export const getGithubRepos = (userId) => async (dispatch) => {
 
 // Create or Update profile
 export const createProfile =
-    (FormData, history, edit = false) =>
+    (FormData, navigate, edit = false) =>
     async (dispatch) => {
         try {
             const res = await api.post("/profile", FormData);
@@ -100,9 +100,7 @@ export const createProfile =
                 )
             );
 
-            if (!edit) {
-                history.push("/dashboard");
-            }
+            navigate("/dashboard");
         } catch (err) {
             const errors = err.response.data?.errors;
             if (errors) {
@@ -122,7 +120,7 @@ export const createProfile =
     };
 
 // Add Experience
-export const addExperience = (FormData, history) => async (dispatch) => {
+export const addExperience = (FormData, navigate) => async (dispatch) => {
     try {
         const res = await api.put("/profile/experience", FormData);
 
@@ -133,7 +131,7 @@ export const addExperience = (FormData, history) => async (dispatch) => {
 
         dispatch(setAlert("Experience Added", "success"));
 
-        history.push("/dashboard");
+        navigate("/dashboard");
     } catch (err) {
         const errors = err.response.data?.errors;
         if (errors) {
@@ -151,7 +149,7 @@ export const addExperience = (FormData, history) => async (dispatch) => {
 };
 
 // Add Education
-export const addEducation = (FormData, history) => async (dispatch) => {
+export const addEducation = (FormData, navigate) => async (dispatch) => {
 	try {
 		const res = await api.put('/profile/education', FormData);
 
@@ -162,7 +160,7 @@ export const addEducation = (FormData, history) => async (dispatch) => {
 
 		dispatch(setAlert('Education Added', 'success'));
 
-		history.push('/dashboard');
+		navigate('/dashboard');
 	} catch (err) {
 		const errors = err.response.data?.errors;
 		if (errors) {
@@ -227,7 +225,7 @@ export const deleteAccount = () => async (dispatch) => {
 			dispatch({ type: CLEAR_PROFILE });
 			dispatch({ type: ACCOUNT_DELETED });
 
-			dispatch(setAlert('Your account has been permanently deleted!'));
+			dispatch(setAlert('Your account has been permanently deleted!', 'success'));
 		} catch (err) {
 			dispatch({
 				type: PROFILE_ERROR,

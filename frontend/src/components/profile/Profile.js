@@ -8,18 +8,19 @@ import ProfileExperience from './ProfileExperience';
 import ProfileEducation from './ProfileEducation';
 import ProfileGithub from './ProfileGithub';
 import { getProfileById } from '../../actions/profile';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import React from 'react';
 
 const Profile = ({
 	getProfileById,
 	profile: { profile, loading },
 	auth,
-	match,
 }) => {
+	const { id } = useParams();
+
 	useEffect(() => {
-		getProfileById(match.params.id);
-	}, [getProfileById, match.params.id]);
+		getProfileById(id);
+	}, [getProfileById, id]);
 
 	return (
 		<Fragment>
@@ -32,7 +33,7 @@ const Profile = ({
 					</Link>
 					{auth.isAuthenticated &&
 						auth.loading === false &&
-						auth.user._id === profile.user._id && (
+						auth.user?._id === profile.user._id && (
 							<Link to='/edit-profile' className='btn btn-dark'>
 								Edit Profile
 							</Link>

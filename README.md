@@ -1,100 +1,64 @@
-# [CodeBridge](https://code-bridge.herokuapp.com/)
+# CodeBridge
 
-> A unique community to join hands with fellow developers who have similar interests as You!
+A community site where developers create a profile, share posts and find people working on similar things.
 
-<h1 align="center">
-<!- https://code-bridge.herokuapp.com ->
-<!a href="">
-<!img src="https://github.com/Sabarinathan07/CodeBridge/blob/master/Screenshots/ss1.png?raw=true" />
-</h1></a>
+**Live:** [codebridge.sabari.dev](https://codebridge.sabari.dev)
 
----
-## Objective 
+![A developer profile](docs/profile.png)
 
-* To build connection between like-minded Developers.
+## What it does
 
-* To develop a web application where the user could collaborate with other developers and make a project. This will act as  a tool to unite developers and grow together.
+- **Profiles:** skills, bio, experience, education and links, plus the latest GitHub repos for a username.
+- **Posts:** write posts, like them and comment on them. Only the author can delete a post or comment.
+- **Accounts:** sign up and log in with JWT auth. Deleting an account also removes its profile and posts.
 
----
-## Uniqueness
+![Posts](docs/posts.png)
 
-* Website is Integrated with GitHub Repo where Developers can view Fork’s, Star’s, Watches and more.
+## Built with
 
-* Can be used as awesome Online Portfolio and
-Ability to maintain Timeline among Developers.
+React, Redux and React Router on the front end. Node.js, Express and MongoDB (Mongoose) on the back end. Both are deployed on Vercel.
 
+## Run it
 
----
-## Technology Stack
-### Front end: 
-* ReactJS
-### Back end:
-* NodeJS 
-* Express
-* MongoDB
-
-
-
-View a live demo of this project on [Heroku](https://code-bridge.herokuapp.com/)
-
----
-# Screenshots
-
-![alt text](https://github.com/Sabarinathan07/CodeBridge/blob/master/Screenshots/ss4.png?raw=true)
-
-![alt text](https://github.com/Sabarinathan07/CodeBridge/blob/master/Screenshots/ss8.png?raw=true)
-
-![alt text](https://github.com/Sabarinathan07/CodeBridge/blob/master/Screenshots/ss9.png?raw=true)
-
-![alt text](https://github.com/Sabarinathan07/CodeBridge/blob/master/Screenshots/ss3.png?raw=true)
-
-![alt text](https://github.com/Sabarinathan07/CodeBridge/blob/master/Screenshots/ss2.png?raw=true)
-
----
-
-# Quick Start 🚀
-
-### Clone App
-
-``` 
-git clone https://github.com/Sabarinathan07/CodeBridge
-```
-
-
-### Add a default.json file in config folder with the following
-
-```
-{
-  "MONGO_URI": "<your_mongoDB_uri>",
-  "JWT_TOKEN": "secret_key",
-  "githubToken": "<yoursecrectaccesstoken>"
-}
-```
-
-### Install server dependencies
+With Docker:
 
 ```bash
-npm install
+docker compose up --build
 ```
 
-### Install client dependencies
+Then open <http://localhost:3000>.
+
+Without Docker, you need Node 22, pnpm 10 and MongoDB:
 
 ```bash
-cd client && npm install
+cd backend
+pnpm install
+cp .env.example .env   # then set JWT_TOKEN
+pnpm dev
 ```
-
-### Run both Express & React from root
 
 ```bash
-cd .. && npm run dev
+cd frontend
+pnpm install
+pnpm start
 ```
 
-Check in browser on [http://localhost:3000/](http://localhost:3000/)
+The front end calls `http://localhost:5000/api` in development. Set `REACT_APP_API_URL` to use another address.
 
----
+## Test it
 
-## App Info
+The API tests need a throwaway MongoDB database, which they drop on each run.
 
-### Author
+```bash
+docker run -d --name codebridge-test -p 27017:27017 mongo:7
+cd backend && pnpm test
+```
 
-[SABARINATHAN R](https://github.com/Sabarinathan07)
+## Layout
+
+| Path | What is there |
+|---|---|
+| `backend/routes/api` | Accounts, login, posts and profiles |
+| `backend/models` | Mongoose models |
+| `backend/test` | API tests |
+| `frontend/src` | React app |

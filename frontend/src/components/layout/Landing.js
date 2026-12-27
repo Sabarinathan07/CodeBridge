@@ -20,8 +20,8 @@ const Landing = ({ isAuthenticated }) => {
 					<p className='lead-1'>We Unite,&nbsp;We conquer!</p>
 					<p className='lead'>
 						A unique community to join hands with fellow developers who have
-						similiar interests as You <br />
-						Create your own Account and start Vibing!
+						similar interests to yours <br />
+						Create your own account and start sharing.
 					</p>
 
 					<div className='buttons'>

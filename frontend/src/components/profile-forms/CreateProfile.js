@@ -9,7 +9,6 @@ const CreateProfile = ({
     createProfile,
     getCurrentProfile,
     profile: { profile, loading },
-    history,
 }) => {
     const navigate = useNavigate(); // useNavigate hook
 
@@ -50,8 +49,7 @@ const CreateProfile = ({
 
     const onSubmit = (e) => {
         e.preventDefault();
-        createProfile(formData, history);
-        navigate('/dashboard');
+        createProfile(formData, navigate);
     };
 
     useEffect(() => {
@@ -72,14 +70,14 @@ const CreateProfile = ({
                 {/* <small>* required</small> */}
                 <form className="form" onSubmit={(e) => onSubmit(e)}>
                     <div className="form-group textbox">
-                        <i class="fas fa-user"></i>
+                        <i className="fas fa-user"></i>
                         <select
                             name="status"
                             value={status}
                             onChange={(e) => onChange(e)}
                             className="margin-left"
                         >
-                            <option value="0">
+                            <option value="">
                                 Select Professional Status
                             </option>
                             <option value="Developer">Developer</option>
@@ -101,7 +99,7 @@ const CreateProfile = ({
 					</small> */}
                     </div>
                     <div className="form-group textbox">
-                        <i class="fas fa-building"></i>
+                        <i className="fas fa-building"></i>
                         <input
                             type="text"
                             placeholder="Company"
@@ -114,7 +112,7 @@ const CreateProfile = ({
 					</small> */}
                     </div>
                     <div className="form-group textbox">
-                        <i class="fab fa-chrome"></i>
+                        <i className="fab fa-chrome"></i>
                         <input
                             type="text"
                             placeholder="Website"
@@ -127,7 +125,7 @@ const CreateProfile = ({
 					</small> */}
                     </div>
                     <div className="form-group textbox">
-                        <i class="fas fa-map-marker-alt"></i>
+                        <i className="fas fa-map-marker-alt"></i>
                         <input
                             type="text"
                             placeholder="Location"
@@ -140,7 +138,7 @@ const CreateProfile = ({
 					</small> */}
                     </div>
                     <div className="form-group textbox">
-                        <i class="fas fa-brain"></i>
+                        <i className="fas fa-brain"></i>
                         <input
                             type="text"
                             placeholder="Skills"
@@ -154,7 +152,7 @@ const CreateProfile = ({
                         &nbsp; &nbsp; (Eg. HTML, CSS, JavaScript,PHP)
                     </small>
                     <div className="form-group textbox">
-                        <i class="fab fa-github"></i>
+                        <i className="fab fa-github"></i>
                         <input
                             type="text"
                             placeholder="Github Username"

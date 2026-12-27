@@ -64,13 +64,34 @@ router.post(
             linkedin,
         } = req.body;
 
+        // Links are shown as anchors, so only accept real web addresses.
+        const links = {};
+        for (const [field, value] of Object.entries({
+            website,
+            youtube,
+            twitter,
+            facebook,
+            instagram,
+            linkedin,
+        })) {
+            links[field] = "";
+            if (!value) continue;
+            try {
+                links[field] = normalize(value, { forceHttps: true });
+                if (!links[field].startsWith("https://")) throw new Error();
+            } catch {
+                return res.status(400).json({
+                    errors: [{ msg: `Please enter a valid ${field} link` }],
+                });
+            }
+        }
+
         //build profile object
         const profileFields = {
             user: req.user.id,
             company,
             location,
-            website:
-                website === "" ? "" : normalize(website, { forceHttps: true }),
+            website: links.website,
             bio,
             skills: Array.isArray(skills)
                 ? skills
@@ -78,25 +99,13 @@ router.post(
             status,
             githubusername,
         };
-        // const profileFields = {};
-        // profileFields.user = req.user.id;
-        // if (company) profileFields.company = company;
-        // if (website) profileFields.website = website;
-        // if (location) profileFields.location = location;
-        // if (bio) profileFields.bio = bio;
-        // if (status) profileFields.status = status;
-        // if (githubusername) profileFields.githubusername = githubusername;
-        // if (skills) {
-        // 	profileFields.skills = skills.split(',').map((skill) => skill.trim());
-        // }
-
         //build social array
         profileFields.social = {};
-        if (youtube) profileFields.social.youtube = youtube;
-        if (twitter) profileFields.social.twitter = twitter;
-        if (facebook) profileFields.social.facebook = facebook;
-        if (linkedin) profileFields.social.linkedin = linkedin;
-        if (instagram) profileFields.social.instagram = instagram;
+        if (links.youtube) profileFields.social.youtube = links.youtube;
+        if (links.twitter) profileFields.social.twitter = links.twitter;
+        if (links.facebook) profileFields.social.facebook = links.facebook;
+        if (links.linkedin) profileFields.social.linkedin = links.linkedin;
+        if (links.instagram) profileFields.social.instagram = links.instagram;
 
         try {
             let profile = await Profile.findOne({ user: req.user.id });
@@ -130,7 +139,8 @@ router.get("/", async (req, res) => {
         const profiles = await Profile.find()
             .sort({ date: 1 })
             .populate("user", ["name", "avatar"]);
-        res.json(profiles);
+        // Skip profiles whose account no longer exists.
+        res.json(profiles.filter((profile) => profile.user));
     } catch (err) {
         console.error(err.message);
         res.status(500).send("Server Error Profile");
@@ -146,7 +156,7 @@ router.get("/user/:user_id", async (req, res) => {
             user: req.params.user_id,
         }).populate("user", ["name", "avatar"]);
 
-        if (!profile) {
+        if (!profile?.user) {
             return res.status(404).json({ msg: "Profile Not Found" });
         }
         res.json(profile);
@@ -167,9 +177,9 @@ router.delete("/", auth, async (req, res) => {
         //Remove user post
         await Post.deleteMany({ user: req.user.id });
         //remove profile
-        await Profile.findOneAndRemove({ user: req.user.id });
+        await Profile.findOneAndDelete({ user: req.user.id });
         //remove user
-        await User.findOneAndRemove({ _id: req.user.id });
+        await User.findOneAndDelete({ _id: req.user.id });
 
         res.json({ msg: "User Deleted Successfully" });
     } catch (err) {
@@ -319,50 +329,18 @@ router.delete("/education/:edu_id", auth, async (req, res) => {
     }
 });
 
-// // @route GET api/profile/github/:username
-// // @description get user repos from github
-// // @access Public
-// router.get('/github/:username', (req, res) => {
-// 	try {
-// 		const options = {
-// 			uri: encodeURI(
-// 				`https://api.github.com/users/${
-// 					req.params.username
-// 				}/repos?per_page=5&sort=created:asc&client_id=${config.get(
-// 					'githubClientId'
-// 				)}&client_secret=${config.get('githubSecret')}`
-// 			),
-// 			method: 'GET',
-// 			headers: { 'user-agent': 'node.js' },
-// 		};
-
-// 		request(options, (error, response, body) => {
-// 			if (error) return console.log(error);
-// 			if (response.statusCode !== 200) {
-// 				return res.status(400).json({ msg: 'No Github profile found' });
-// 			}
-
-// 			res.json(JSON.parse(body));
-// 		});
-// 	} catch (err) {
-// 		console.error(err.message);
-// 		res.status(500).send('Github Error');
-// 	}
-// });
-
 // @route    GET api/profile/github/:username
 // @desc     Get user repos from Github
 // @access   Public
 router.get("/github/:username", async (req, res) => {
     try {
-        const uri = encodeURI(
-            `https://api.github.com/users/${req.params.username}/repos?per_page=5&sort=created:asc`
-        );
+        const username = encodeURIComponent(req.params.username);
+        const uri = `https://api.github.com/users/${username}/repos?per_page=5&sort=created&direction=desc`;
 
-        const headers = {
-            "user-agent": "node.js",
-            Authorization: `token${process.env.githubToken}`,
-        };
+        const headers = { "user-agent": "codebridge" };
+        if (process.env.githubToken) {
+            headers.Authorization = `Bearer ${process.env.githubToken}`;
+        }
 
         const githubResponse = await axios.get(uri, { headers });
         return res.json(githubResponse.data);

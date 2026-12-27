@@ -1,18 +1,17 @@
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 
-dotenv.config();
+let connection;
 
-const db = process.env.MONGO_URI;
-
-const connectDB = async () => {
-    try {
-        await mongoose.connect(db);
-        console.log("MongoDB Connected.....");
-    } catch (err) {
-        console.error(err.message);
-        process.exit(1);
-    }
+// Reuses one connection across requests. A failed attempt is forgotten, so the
+// next request tries again instead of the whole process exiting.
+const connectDB = () => {
+    connection ??= mongoose
+        .connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 8000 })
+        .catch((err) => {
+            connection = undefined;
+            throw err;
+        });
+    return connection;
 };
 
 export default connectDB;

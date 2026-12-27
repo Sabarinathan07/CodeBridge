@@ -6,10 +6,9 @@ import { createProfile, getCurrentProfile } from '../../actions/profile';
 import React from 'react';
 
 const EditProfile = ({
-    profile: { profile, loading },
+    profile: { profile },
     createProfile,
     getCurrentProfile,
-    history,
 }) => {
     const [formData, setFormData] = useState({
         company: '',
@@ -31,27 +30,26 @@ const EditProfile = ({
 
     useEffect(() => {
         getCurrentProfile();
+    }, [getCurrentProfile]);
 
+    useEffect(() => {
+        if (!profile) return;
+        const { social = {}, skills = [] } = profile;
         setFormData({
-            company: loading || !profile.company ? '' : profile.company,
-            website: loading || !profile.website ? '' : profile.website,
-            location: loading || !profile.location ? '' : profile.location,
-            status: loading || !profile.status ? '' : profile.status,
-            skills: loading || !profile.skills ? '' : profile.skills.join(','),
-            githubusername:
-                loading || !profile.githubusername
-                    ? ''
-                    : profile.githubusername,
-            bio: loading || !profile.bio ? '' : profile.bio,
-            twitter: loading || !profile.social ? '' : profile.social.twitter,
-            facebook: loading || !profile.social ? '' : profile.social.facebook,
-            linkedin: loading || !profile.social ? '' : profile.social.linkedin,
-            youtube: loading || !profile.social ? '' : profile.social.youtube,
-            instagram:
-                loading || !profile.social ? '' : profile.social.instagram,
+            company: profile.company || '',
+            website: profile.website || '',
+            location: profile.location || '',
+            status: profile.status || '',
+            skills: skills.map((skill) => skill.trim()).join(', '),
+            githubusername: profile.githubusername || '',
+            bio: profile.bio || '',
+            twitter: social.twitter || '',
+            facebook: social.facebook || '',
+            linkedin: social.linkedin || '',
+            youtube: social.youtube || '',
+            instagram: social.instagram || '',
         });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [loading, getCurrentProfile]);
+    }, [profile]);
 
     const {
         company,
@@ -73,8 +71,7 @@ const EditProfile = ({
 
     const onSubmit = (e) => {
         e.preventDefault();
-        createProfile(formData, history, true);
-        navigate('/dashboard');
+        createProfile(formData, navigate, true);
     };
 
     return (
@@ -90,7 +87,7 @@ const EditProfile = ({
                 {/* <small>* required</small> */}
                 <form className="form" onSubmit={(e) => onSubmit(e)}>
                     <div className="form-group textbox">
-                        <i class="fas fa-user"></i>
+                        <i className="fas fa-user"></i>
                         <select
                             name="status"
                             required
@@ -117,7 +114,7 @@ const EditProfile = ({
 						</small> */}
                     </div>
                     <div className="form-group textbox">
-                        <i class="fas fa-building"></i>
+                        <i className="fas fa-building"></i>
                         <input
                             type="text"
                             placeholder="Company"
@@ -130,7 +127,7 @@ const EditProfile = ({
 					</small> */}
                     </div>
                     <div className="form-group textbox">
-                        <i class="fab fa-chrome"></i>
+                        <i className="fab fa-chrome"></i>
                         <input
                             type="text"
                             placeholder="Website"
@@ -143,7 +140,7 @@ const EditProfile = ({
 						</small> */}
                     </div>
                     <div className="form-group textbox">
-                        <i class="fas fa-map-marker-alt"></i>
+                        <i className="fas fa-map-marker-alt"></i>
                         <input
                             type="text"
                             placeholder="Location"
@@ -156,7 +153,7 @@ const EditProfile = ({
 						</small> */}
                     </div>
                     <div className="form-group textbox">
-                        <i class="fas fa-brain"></i>
+                        <i className="fas fa-brain"></i>
                         <input
                             type="text"
                             placeholder="Skills"
@@ -169,7 +166,7 @@ const EditProfile = ({
                         &nbsp; &nbsp; (Eg. HTML, CSS, JavaScript,PHP)
                     </small>
                     <div className="form-group textbox">
-                        <i class="fab fa-github"></i>
+                        <i className="fab fa-github"></i>
                         <input
                             type="text"
                             placeholder="Github Username"
@@ -287,4 +284,6 @@ const mapStateToProps = (state) => ({
     profile: state.profile,
 });
 
-export default connect(mapStateToProps, { createProfile, getCurrentProfile });
+export default connect(mapStateToProps, { createProfile, getCurrentProfile })(
+    EditProfile
+);

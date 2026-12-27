@@ -1,14 +1,13 @@
 {
-    "name": "blog-mern",
+    "name": "codebridge-backend",
     "version": "1.0.0",
-    "description": "A complete BLOG website with create, edit and delete",
+    "description": "CodeBridge API",
     "main": "index.js",
     "type": "module",
     "scripts": {
         "start": "node index.js",
-        "server": "nodemon index.js",
-        "client": "npm start --prefix client",
-        "dev": "concurrently \"npm run server\" \"npm run client\""
+        "dev": "nodemon index.js",
+        "test": "node --test"
     },
     "author": "Sabari Nathan",
     "license": "MIT",
@@ -27,7 +26,6 @@
         "normalize-url": "^9.0.0"
     },
     "devDependencies": {
-        "concurrently": "^9.2.1",
         "nodemon": "^3.1.14"
     }
 }

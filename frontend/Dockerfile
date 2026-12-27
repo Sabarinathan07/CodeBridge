@@ -1,20 +1,12 @@
-# Dockerfile for React client
+FROM node:22-slim
 
-# Build react client
-FROM node:18
-
-# Working directory be app
 WORKDIR /usr/src/app
+RUN npm install -g pnpm@10
 
-COPY package*.json ./
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
-###  Installing dependencies
-
-RUN npm install --silent
-
-# copy local files to app folder
 COPY . .
 
 EXPOSE 3000
-
-CMD ["npm","start"]
+CMD ["pnpm", "start"]

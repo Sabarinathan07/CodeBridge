@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import { addEducation } from '../../actions/profile';
 import React from 'react';
 
-const AddEducation = ({ addEducation, history }) => {
+const AddEducation = ({ addEducation }) => {
     const [formData, setFormData] = useState({
         school: '',
         degree: '',
@@ -27,8 +27,7 @@ const AddEducation = ({ addEducation, history }) => {
 
     const onSubmit = (e) => {
         e.preventDefault();
-        addEducation(formData, history);
-        navigate('/dashboard');
+        addEducation(formData, navigate);
     };
 
     return (
@@ -44,7 +43,7 @@ const AddEducation = ({ addEducation, history }) => {
                 {/* <small>*required</small> */}
                 <form className="form" onSubmit={(e) => onSubmit(e)}>
                     <div className="form-group textbox">
-                        <i class="fas fa-school"></i>
+                        <i className="fas fa-school"></i>
                         <input
                             type="text"
                             placeholder="School or University"
@@ -55,7 +54,7 @@ const AddEducation = ({ addEducation, history }) => {
                         />
                     </div>
                     <div className="form-group textbox">
-                        <i class="fas fa-graduation-cap"></i>
+                        <i className="fas fa-graduation-cap"></i>
                         <input
                             type="text"
                             placeholder="Degree or Qualification"
@@ -66,7 +65,7 @@ const AddEducation = ({ addEducation, history }) => {
                         />
                     </div>
                     <div className="form-group textbox">
-                        <i class="fas fa-user-graduate"></i>
+                        <i className="fas fa-user-graduate"></i>
                         <input
                             type="text"
                             placeholder="Field Of Study"
@@ -77,7 +76,7 @@ const AddEducation = ({ addEducation, history }) => {
                     </div>
                     <div className="form-group textbox">
                         <h4 className="secondary-color">From Date</h4>
-                        <i class="fas fa-calendar-minus"></i>
+                        <i className="fas fa-calendar-minus"></i>
                         <input
                             type="date"
                             name="from"
@@ -106,7 +105,7 @@ const AddEducation = ({ addEducation, history }) => {
                     </div>
                     <div className="form-group textbox">
                         <h4 className="secondary-color">To Date</h4>
-                        <i class="far fa-calendar-minus"></i>
+                        <i className="far fa-calendar-minus"></i>
                         <input
                             type="date"
                             name="to"
@@ -116,7 +115,7 @@ const AddEducation = ({ addEducation, history }) => {
                         />
                     </div>
                     <div className="form-group textbox">
-                        <i class="fab fa-discourse"></i>
+                        <i className="fab fa-discourse"></i>
                         <input
                             type="text"
                             name="description"
@@ -139,4 +138,4 @@ AddEducation.propTypes = {
     addEducation: PropTypes.func.isRequired,
 };
 
-export default connect(null, { addEducation });
+export default connect(null, { addEducation })(AddEducation);

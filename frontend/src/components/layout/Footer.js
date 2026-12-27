@@ -5,7 +5,7 @@ const Footer = () => {
         <div>
             <footer>
                 <div className="footer-content footer-container">
-                    <p>CodeBridge &copy; 2024</p>
+                    <p>CodeBridge &copy; {new Date().getFullYear()}</p>
                     {/* <p>We Unite! we Conquer!</p> */}
                 </div>
 

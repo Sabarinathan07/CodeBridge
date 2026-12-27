@@ -1,37 +1,25 @@
 services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - data-volume:/data/db
   server:
-    image: sabarinathan07/codebridge-backend
-    env_file:
-      - .env
+    build: ./backend
+    environment:
+      MONGO_URI: mongodb://mongo:27017/codebridge
+      JWT_TOKEN: local-development-only
+      CLIENT_ORIGIN: http://localhost:3000
     ports:
       - "5000:5000"
     depends_on:
       - mongo
-    networks:
-      - app-network
-  mongo:
-    image: mongo
-    volumes:
-      - data-volume:/data/db
-    ports:
-      - "27017:27017"
-    networks:
-      - app-network
   client:
-    image: sabarinathan07/codebridge-frontend
-    env_file:
-      - .env
-    depends_on:
-      - server
+    build: ./frontend
+    environment:
+      REACT_APP_API_URL: http://localhost:5000/api
     ports:
       - "3000:3000"
-    networks:
-      - app-network
-networks:
-  app-network:
-    driver: bridge
+    depends_on:
+      - server
 volumes:
   data-volume:
-  node_modules:
-  web-root:
-    driver: local

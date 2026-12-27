@@ -1,20 +1,12 @@
-#  Dockerfile for Node Express Backend
+FROM node:22-slim
 
-FROM node:18
-
-# Create App Directory
-RUN mkdir -p /usr/src/app
 WORKDIR /usr/src/app
+RUN npm install -g pnpm@10
 
-# Install Dependencies
-COPY package*.json ./
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
-RUN npm install --silent
-
-# Copy app source code
 COPY . .
 
-# Exports
 EXPOSE 5000
-
-CMD ["npm","start"]
+CMD ["pnpm", "start"]

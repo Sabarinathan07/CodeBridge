@@ -106,6 +106,10 @@ router.put("/like/:id", auth, async (req, res) => {
     try {
         const post = await Post.findById(req.params.id);
 
+        if (!post) {
+            return res.status(404).json({ msg: "Post not found" });
+        }
+
         //check if the post has already been liked 'post.likes.filter(like => like.user.toString() === req.user.id).length > 0
         if (
             post.likes.filter((like) => like.user.toString() === req.user.id)
@@ -121,7 +125,7 @@ router.put("/like/:id", auth, async (req, res) => {
         res.json(post.likes);
     } catch (err) {
         console.error(err.message);
-        res.status(500).send("Server error Post12");
+        res.status(500).json({ msg: "Server error Post" });
     }
 });
 
@@ -132,6 +136,10 @@ router.put("/unlike/:id", auth, async (req, res) => {
     try {
         const post = await Post.findById(req.params.id);
 
+        if (!post) {
+            return res.status(404).json({ msg: "Post not found" });
+        }
+
         //check if the post has already been liked 'post.likes.filter(like => like.user.toString() === req.user.id).length > 0
         if (
             post.likes.filter((like) => like.user.toString() === req.user.id)
@@ -140,18 +148,9 @@ router.put("/unlike/:id", auth, async (req, res) => {
             return res.status(400).json({ msg: "Post hasn't yet been liked" });
         }
 
-        //Get remove index
-        const removeIndex = post.likes.map((like) =>
-            like.user.toString().indexOf(req.user.id)
+        post.likes = post.likes.filter(
+            (like) => like.user.toString() !== req.user.id
         );
-
-        if (removeIndex < 1) {
-            return res
-                .status(400)
-                .json({ msg: "You have not yet liked this post" });
-        }
-
-        post.likes.splice(removeIndex, 1);
 
         await post.save();
 
@@ -179,6 +178,10 @@ router.post(
 
             const post = await Post.findById(req.params.id);
 
+            if (!post) {
+                return res.status(404).json({ msg: "Post not found" });
+            }
+
             const newComment = {
                 text: req.body.text,
                 name: user.name,
@@ -205,6 +208,10 @@ router.delete("/comment/:id/:comment_id", auth, async (req, res) => {
     try {
         const post = await Post.findById(req.params.id);
 
+        if (!post) {
+            return res.status(404).json({ msg: "Post not found" });
+        }
+
         //Pull out comment
         const comment = post.comments.find(
             (comment) => comment.id === req.params.comment_id
@@ -226,7 +233,7 @@ router.delete("/comment/:id/:comment_id", auth, async (req, res) => {
             .indexOf(req.params.comment_id);
 
         if (removeIndex < 0) {
-            return res.status(404).json({ msg: "Comment doesn't exist11" });
+            return res.status(404).json({ msg: "Comment doesn't exist" });
         }
         post.comments.splice(removeIndex, 1);
 
