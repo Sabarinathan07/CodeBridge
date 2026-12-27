@@ -338,11 +338,20 @@ router.get("/github/:username", async (req, res) => {
         const uri = `https://api.github.com/users/${username}/repos?per_page=5&sort=created&direction=desc`;
 
         const headers = { "user-agent": "codebridge" };
-        if (process.env.githubToken) {
-            headers.Authorization = `Bearer ${process.env.githubToken}`;
-        }
+        const token = process.env.githubToken;
 
-        const githubResponse = await axios.get(uri, { headers });
+        let githubResponse;
+        try {
+            githubResponse = await axios.get(uri, {
+                headers: token
+                    ? { ...headers, Authorization: `Bearer ${token}` }
+                    : headers,
+            });
+        } catch (err) {
+            // An expired token should not hide public repos.
+            if (!token || err.response?.status !== 401) throw err;
+            githubResponse = await axios.get(uri, { headers });
+        }
         return res.json(githubResponse.data);
     } catch (err) {
         console.error(err.message);

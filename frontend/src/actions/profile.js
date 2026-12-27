@@ -65,18 +65,19 @@ export const getProfileById = (userId) => async (dispatch) => {
 };
 
 //Get Github repos
-export const getGithubRepos = (userId) => async (dispatch) => {
+export const getGithubRepos = (username) => async (dispatch) => {
 	try {
-		const res = await api.get(`/profile/github/${userId}`);
+		const res = await api.get(`/profile/github/${encodeURIComponent(username)}`);
 
 		dispatch({
 			type: GET_REPOS,
 			payload: res.data,
 		});
 	} catch (err) {
+		// The rest of the profile is still worth showing without the repos.
 		dispatch({
-			type: PROFILE_ERROR,
-			payload: { msg: err.response.statusText, status: err.response.status },
+			type: GET_REPOS,
+			payload: [],
 		});
 	}
 };
