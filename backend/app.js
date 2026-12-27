@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/api/auth.js";
 import userRoutes from "./routes/api/users.js";
@@ -60,5 +60,16 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/posts", postRoutes);
 app.use("/api/profile", profileRoutes);
+
+// Express would log the whole error, which includes the body of a malformed
+// request and so possibly a password. Log only what kind of error it was.
+app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+    console.error("Request failed:", status, err.type || err.name);
+    res.status(status).json({
+        errors: [{ msg: status === 500 ? "Server error" : "Invalid request" }],
+    });
+});
 
 export default app;

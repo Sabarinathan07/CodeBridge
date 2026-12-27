@@ -2,6 +2,7 @@
 // is dropped before and after the run.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
+import { inspect } from "node:util";
 import mongoose from "mongoose";
 
 process.env.MONGO_URI =
@@ -139,4 +140,18 @@ test("deleting an account removes the user, profile and posts", async () => {
     const { token: other } = await signUp();
     const posts = await call("GET", "/api/posts", { token: other });
     assert.ok(!posts.data.some((post) => post.text === "Bye"));
+});
+
+test("does not log or return the body of a malformed request", async (t) => {
+    const log = t.mock.method(console, "error", () => {});
+    const res = await fetch(base + "/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: '{"password":"hunter2-secret"',
+    });
+    assert.equal(res.status, 400);
+    assert.ok(!(await res.text()).includes("hunter2"));
+    assert.equal(log.mock.callCount(), 1);
+    const logged = inspect(log.mock.calls[0].arguments);
+    assert.ok(!logged.includes("hunter2"));
 });
